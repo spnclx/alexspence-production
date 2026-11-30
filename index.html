@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zVHQ3pfgcOcwAduTH4FdrKMPedXfgKRbyEZnDk8me4o=' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zVHQ3pfgcOcwAduTH4FdrKMPedXfgKRbyEZnDk8me4o=' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Denver Video &amp; Photo Production — Human Stories | Alex Spence</title>
 <meta name="description" content="Cinematic video and photography about the people behind the work.">
@@ -43,12 +43,17 @@
 </script>
 
 <link rel="icon" href="favicon.ico" type="image/x-icon">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/dmsans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/dmsans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
 --bg:#0e0e0e;--bg2:#161616;--bg3:#1e1e1e;
---text:#f0f0f0;--text2:#999;--text3:#555;
+--text:#f0f0f0;--text2:#999;--text3:#808080;
 --accent:#fff;--border:#2a2a2a;
 --font-display:'Outfit',sans-serif;
 --font-body:'DM Sans',sans-serif;
@@ -175,6 +180,7 @@ section{padding:90px 48px}
 .photo-grid-wide .photo-item{aspect-ratio:16/9}
 .photo-item{position:relative;aspect-ratio:4/5;background:var(--bg2);overflow:hidden;border:1px solid var(--border);transition:all 0.4s}
 .photo-item:hover{border-color:#555}
+.photo-item picture{display:contents}
 .photo-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
 .photo-item:hover img{transform:scale(1.03)}
 .photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;letter-spacing:0.1em;font-family:var(--font-body)}
@@ -349,7 +355,7 @@ footer{flex-direction:column;gap:24px;text-align:center}
 <div class="hero-bg"></div>
 <!-- Background hero video. Keep the audio track (encode WITHOUT -an) so the unmute button works. Autoplays muted + looped; poster shows while it loads. -->
 <div class="hero-media">
-<video class="hero-bg-video" muted loop playsinline preload="auto" poster="hero-poster.jpg">
+<video class="hero-bg-video" muted loop playsinline preload="metadata" poster="hero-poster.jpg">
 <source src="hero.mp4" type="video/mp4">
 </video>
 <div class="hero-scrim"></div>
@@ -397,12 +403,12 @@ footer{flex-direction:column;gap:24px;text-align:center}
 <h2 class="section-title section-title--credited reveal">The Machinists of Taylor Machine INC</h2>
 <p class="work-credit reveal">Directed, shot and edited by Alex Spence</p>
 <div class="photo-grid photo-grid-wide">
-<div class="photo-item reveal"><img src="taylormachine1.webp" alt="Taylor Machine engineer working at a computer workstation" loading="lazy"></div>
-<div class="photo-item reveal"><img src="taylormachine2.webp" alt="Finished precision-machined product at Taylor Machine INC" loading="lazy"></div>
-<div class="photo-item reveal"><img src="taylormachine3.webp" alt="Precision machining of a metal part on the shop floor" loading="lazy"></div>
-<div class="photo-item reveal"><img src="taylormachine4.webp" alt="CNC machining center running at Taylor Machine INC" loading="lazy"></div>
-<div class="photo-item reveal"><img src="taylormachine5.webp" alt="Two Taylor Machine team members talking on the shop floor" loading="lazy"></div>
-<div class="photo-item reveal"><img src="taylormachine6.webp" alt="Machinist working at Taylor Machine INC" loading="lazy"></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine1-800.avif 800w, taylormachine1-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine1.webp" alt="Taylor Machine engineer working at a computer workstation" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine2-800.avif 800w, taylormachine2-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine2.webp" alt="Finished precision-machined product at Taylor Machine INC" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine3-800.avif 800w, taylormachine3-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine3.webp" alt="Precision machining of a metal part on the shop floor" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine4-800.avif 800w, taylormachine4-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine4.webp" alt="CNC machining center running at Taylor Machine INC" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine5-800.avif 800w, taylormachine5-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine5.webp" alt="Two Taylor Machine team members talking on the shop floor" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine6-800.avif 800w, taylormachine6-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine6.webp" alt="Machinist working at Taylor Machine INC" loading="lazy"></picture></div>
 </div>
 </section>
 

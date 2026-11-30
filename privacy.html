@@ -2,18 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy policy | Alex Spence Production</title>
 <meta name="description" content="How Alex Spence Production handles information from visitors to alexspenceproduction.com.">
 <link rel="canonical" href="https://alexspenceproduction.com/privacy">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/dmsans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/dmsans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
---bg:#0e0e0e;--text:#f0f0f0;--text2:#999;--text3:#555;--border:#2a2a2a;
+--bg:#0e0e0e;--text:#f0f0f0;--text2:#999;--text3:#808080;--border:#2a2a2a;
 --font-display:'Outfit',sans-serif;
 --font-body:'DM Sans',sans-serif;
 }
@@ -58,7 +63,7 @@ footer a:hover{color:#fff}
 </a>
 
 <h1>Privacy policy</h1>
-<p class="updated">Last updated 12 November 2026</p>
+<p class="updated">Last updated 30 November 2026</p>
 
 <p class="intro">This page explains what information is collected when you visit alexspenceproduction.com, why, and the choices you have. In short: I collect what you send me through the contact form, plus basic visitor statistics. I never sell your information or use it for advertising.</p>
 
@@ -81,7 +86,6 @@ footer a:hover{color:#fff}
 <h2>Other services the site uses</h2>
 <ul>
 <li><strong>Videos.</strong> Portfolio videos are hosted on YouTube. Preview images load from YouTube when you open the page, and the player loads from youtube-nocookie.com only when you press play. Once a video plays, YouTube may collect information under the Google privacy policy.</li>
-<li><strong>Fonts.</strong> The site's fonts load from Google Fonts, which receives your IP address so it can send the font files.</li>
 <li><strong>Hosting.</strong> The site is hosted on GitHub Pages, and its domain's DNS is managed by Cloudflare. Like any web service, they may keep short term server logs, including IP addresses, for security and reliability.</li>
 <li><strong>Links to other sites.</strong> Links to Instagram, my print shop and other sites take you to services with their own privacy policies.</li>
 </ul>
