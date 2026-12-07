@@ -58,7 +58,7 @@
 --font-display:'Outfit',sans-serif;
 --font-body:'DM Sans',sans-serif;
 }
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
 ::selection{background:#fff;color:#000}
 
@@ -175,7 +175,7 @@ section{padding:90px 48px}
 #work{padding-bottom:70px}
 #taylor-machine{padding-top:48px;padding-bottom:0}
 #photos{padding-top:100px}
-#faq{padding-top:0}
+#faq{padding-top:0;scroll-margin-top:90px}
 .photo-grid-wide{grid-template-columns:repeat(3,1fr)}
 .photo-grid-wide .photo-item{aspect-ratio:16/9}
 .photo-item{position:relative;aspect-ratio:4/5;background:var(--bg2);overflow:hidden;border:1px solid var(--border);transition:all 0.4s}
@@ -287,6 +287,8 @@ nav.scrolled .nav-logo{display:none}
 .nav-links a{display:block;font-size:16px;color:var(--text2)}
 .nav-links a.cta{text-align:center}
 section{padding:60px 24px}
+html{scroll-padding-top:16px}
+#faq{scroll-margin-top:60px}
 .hero{padding:110px 24px 64px;min-height:auto;align-items:center;gap:32px}
 .hero-media{position:relative;inset:auto;z-index:auto;width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:14px;overflow:hidden}
 .hero-scrim{display:none}
