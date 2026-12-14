@@ -168,6 +168,27 @@ section{padding:90px 48px}
 .faq-item[open] summary{color:#fff}
 .faq-item[open] summary::after{transform:rotate(45deg);color:var(--text2)}
 .faq-answer{padding:0 0 26px;max-width:680px;color:var(--text2);font-size:15px;font-weight:300;line-height:1.8}
+.faq-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:72px;align-items:start;max-width:1280px}
+.faq-panel{position:sticky;top:110px}
+.faq-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);transition:border-color 0.3s}
+.faq-frame:hover{border-color:#555}
+.faq-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 0.35s ease}
+.faq-frame video.fading{opacity:0}
+.faq-toggle{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.faq-toggle:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.faq-toggle .yt-play{opacity:0;transition:opacity 0.3s,transform 0.3s}
+.faq-frame.paused .faq-toggle .yt-play{opacity:1}
+.faq-toggle:hover .yt-play{transform:scale(1.08)}
+.faq-sound{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,0.4);background:rgba(14,14,14,0.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.3s,border-color 0.3s}
+.faq-sound:hover{background:rgba(14,14,14,0.75);border-color:#fff}
+.faq-sound:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.faq-sound svg{width:18px;height:18px}
+.faq-sound .icon-unmuted{display:none}
+.faq-sound.on .icon-muted{display:none}
+.faq-sound.on .icon-unmuted{display:block}
+.faq-inline{display:none}
+.faq-item[open] summary{padding-bottom:18px}
+@media(prefers-reduced-motion:reduce){.faq-frame video,.faq-toggle .yt-play{transition:none}}
 @media(prefers-reduced-motion:reduce){.faq-item summary::after{transition:none}}
 .work-disclaimer{font-size:12px;line-height:1.6;color:var(--text2);font-weight:300;letter-spacing:0.02em;margin-top:28px}
 
@@ -275,6 +296,12 @@ body.intro-active{overflow:hidden}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+@media(max-width:1024px){
+.faq-layout{grid-template-columns:1fr;gap:0}
+.faq-panel{display:none}
+.faq-inline{display:block;max-width:420px;margin:0 0 20px;border-radius:18px}
+}
 
 @media(max-width:768px){
 .hamburger{display:flex;margin-left:auto;padding:11px 12px;border-radius:12px;background:rgba(18,18,18,0.62);border:1px solid rgba(255,255,255,0.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -442,33 +469,38 @@ footer{flex-direction:column;gap:24px;text-align:center}
 <section id="faq">
 <div class="section-label reveal">FAQ</div>
 <h2 class="section-title reveal">Your questions answered</h2>
+<div class="faq-layout">
 <div class="faq-list reveal">
 
-<details class="faq-item">
+<details class="faq-item" data-clip="cost">
 <summary>What does a project cost?</summary>
-<div class="faq-answer">Most projects start around $2,500. Where yours lands depends on how many shoot days it takes, whether travel is involved, and how much post-production the piece needs. Tell me what you have in mind and I&rsquo;ll give you a real number rather than a range.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Most projects start around $2,500. Where yours lands depends on how many shoot days it takes, whether travel is involved, and how much post-production the piece needs. Tell me what you have in mind and I&rsquo;ll give you a real number rather than a range.</div>
 </details>
 
-<details class="faq-item">
+<details class="faq-item" data-clip="process">
 <summary>What does the process look like?</summary>
-<div class="faq-answer">Five steps. We start with a call so I understand what you need and why it matters. I scope the work and send a fixed quote &mdash; no hourly surprises. Once it looks right, we sign a contract with the scope of work agreed in writing, so we both know exactly what is being delivered before anyone picks up a camera. Then we shoot, usually one to two days on site. Finally you get the edit, with two rounds of revisions before final delivery.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Five steps. We start with a call so I understand what you need and why it matters. I scope the work and send a fixed quote &mdash; no hourly surprises. Once it looks right, we sign a contract with the scope of work agreed in writing, so we both know exactly what is being delivered before anyone picks up a camera. Then we shoot, usually one to two days on site. Finally you get the edit, with two rounds of revisions before final delivery.</div>
 </details>
 
-<details class="faq-item">
+<details class="faq-item" data-clip="timing">
 <summary>How long does it take?</summary>
-<div class="faq-answer">Most projects deliver within two to three weeks of the shoot. Faster turnarounds are possible when a launch date calls for it &mdash; flag it early and I&rsquo;ll build the schedule around it.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Most projects deliver within two to three weeks of the shoot. Faster turnarounds are possible when a launch date calls for it &mdash; flag it early and I&rsquo;ll build the schedule around it.</div>
 </details>
 
-<details class="faq-item">
+<details class="faq-item" data-clip="travel">
 <summary>Do you travel for shoots?</summary>
-<div class="faq-answer">Yes, nationwide. I&rsquo;m based in Denver and travel regularly for work. Travel costs are quoted up front, so they never show up as a surprise line item later.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Yes, nationwide. I&rsquo;m based in Denver and travel regularly for work. Travel costs are quoted up front, so they never show up as a surprise line item later.</div>
 </details>
 
-<details class="faq-item">
+<details class="faq-item" data-clip="what-you-get">
 <summary>What do I actually receive?</summary>
-<div class="faq-answer">Finished, color-graded video ready to use, delivered in the formats you need for web, social and internal use. Photography projects deliver edited high-resolution stills. Exact deliverables are agreed in the quote before we shoot, so you know what you are getting. Files are delivered online by default, or on a physical hard drive at your expense if you would rather have them in hand.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Finished, color-graded video ready to use, delivered in the formats you need for web, social and internal use. Photography projects deliver edited high-resolution stills. Exact deliverables are agreed in the quote before we shoot, so you know what you are getting. Files are delivered online by default, or on a physical hard drive at your expense if you would rather have them in hand.</div>
 </details>
 
+</div>
+<aside class="faq-panel reveal" aria-label="Video answers">
+<div class="faq-frame paused" id="faqPanel"><video muted playsinline preload="none"></video><button class="faq-toggle" type="button" aria-label="Play video"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button><button class="faq-sound" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></div>
+</aside>
 </div>
 </section>
 <section id="about" class="about-section">
@@ -706,6 +738,7 @@ document.getElementById('cookieDecline').addEventListener('click',function(){loc
 })();
 </script>
 
+<script src="faq.js" defer></script>
 <!-- Cloudflare Web Analytics (cookieless, runs without consent) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce50a8de38814c989a56d1e223cd6e38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
