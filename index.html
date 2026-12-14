@@ -367,6 +367,21 @@ footer{flex-direction:column;gap:24px;text-align:center}
 .hi-bubble-cta{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.hi-bubble{transition:opacity 0.2s}.hi-bubble-face::after{animation:none;display:none}}
+
+/* ---- FAQ video scrub line ---- */
+.faq-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,0.55),transparent);opacity:0;transition:opacity 0.3s}
+.faq-frame.has-time:hover::after,.faq-frame.has-time.paused::after,.faq-frame.scrubbing::after{opacity:1}
+.faq-scrub{position:absolute;left:14px;right:14px;bottom:8px;z-index:3;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.faq-frame.has-time .faq-scrub{opacity:1;pointer-events:auto}
+.faq-scrub:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+.faq-scrub-track{position:relative;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,0.28);transition:height 0.2s}
+.faq-frame:hover .faq-scrub-track,.faq-frame.scrubbing .faq-scrub-track,.faq-scrub:focus-visible .faq-scrub-track{height:5px}
+.faq-scrub-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:#fff}
+.faq-scrub-knob{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,0.5);transform:scale(0);transition:transform 0.2s}
+.faq-frame:hover .faq-scrub-knob,.faq-frame.scrubbing .faq-scrub-knob,.faq-scrub:focus-visible .faq-scrub-knob{transform:scale(1)}
+.faq-time{position:absolute;left:16px;bottom:36px;z-index:3;font-size:12px;letter-spacing:0.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:opacity 0.3s}
+.faq-frame.has-time:hover .faq-time,.faq-frame.has-time.paused .faq-time,.faq-frame.scrubbing .faq-time{opacity:1}
+@media(hover:none){.faq-frame.has-time::after,.faq-frame.has-time .faq-time{opacity:1}.faq-scrub-track{height:4px}.faq-scrub-knob{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -526,7 +541,7 @@ footer{flex-direction:column;gap:24px;text-align:center}
 
 </div>
 <aside class="faq-panel reveal" aria-label="Video answers">
-<div class="faq-frame paused" id="faqPanel"><video muted playsinline preload="none"></video><button class="faq-toggle" type="button" aria-label="Play video"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button><button class="faq-sound" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></div>
+<div class="faq-frame paused" id="faqPanel"><video muted playsinline preload="none"></video><button class="faq-toggle" type="button" aria-label="Play video"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button><button class="faq-sound" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><div class="faq-time" aria-hidden="true">0:00 / 0:00</div><div class="faq-scrub" role="slider" tabindex="-1" aria-label="Seek video" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"><div class="faq-scrub-track"><div class="faq-scrub-fill"></div><div class="faq-scrub-knob"></div></div></div></div>
 </aside>
 </div>
 </section>

@@ -150,3 +150,94 @@
     });
   });
 })();
+
+/* Scrub line on every FAQ video: click or drag to jump, arrow keys skip 5 seconds.
+   It listens for video events on the whole page, so it also covers the videos built
+   inside each answer on phones. */
+(function () {
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+
+  function render(frame) {
+    var v = frame.querySelector('video');
+    var d = v.duration;
+    if (!d || !isFinite(d)) { frame.classList.remove('has-time'); return; }
+    frame.classList.add('has-time');
+    var pct = Math.min(100, (v.currentTime / d) * 100) + '%';
+    frame.querySelector('.faq-scrub-fill').style.width = pct;
+    frame.querySelector('.faq-scrub-knob').style.left = pct;
+    frame.querySelector('.faq-time').textContent = fmt(v.currentTime) + ' / ' + fmt(d);
+    var bar = frame.querySelector('.faq-scrub');
+    bar.tabIndex = 0;
+    bar.setAttribute('aria-valuemax', String(Math.round(d)));
+    bar.setAttribute('aria-valuenow', String(Math.round(v.currentTime)));
+    bar.setAttribute('aria-valuetext', fmt(v.currentTime) + ' of ' + fmt(d));
+  }
+
+  // Media events don't bubble, but they can be caught on the way down.
+  ['loadedmetadata', 'timeupdate', 'seeked', 'emptied', 'durationchange'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      var v = e.target;
+      if (!(v instanceof HTMLVideoElement)) return;
+      var frame = v.closest('.faq-frame');
+      if (frame) render(frame);
+    }, true);
+  });
+  // timeupdate fires only ~4 times a second; smooth the bar while playing.
+  (function tick() {
+    document.querySelectorAll('.faq-frame.has-time').forEach(function (f) {
+      if (!f.querySelector('video').paused) render(f);
+    });
+    requestAnimationFrame(tick);
+  })();
+
+  // ---- Dragging and clicking on the bar ----
+  var drag = null;
+  function seekTo(frame, clientX) {
+    var v = frame.querySelector('video');
+    var r = frame.querySelector('.faq-scrub-track').getBoundingClientRect();
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    v.currentTime = ratio * v.duration;
+    render(frame);
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var bar = e.target.closest && e.target.closest('.faq-scrub');
+    if (!bar) return;
+    var frame = bar.closest('.faq-frame');
+    var v = frame.querySelector('video');
+    if (!v.duration) return;
+    e.preventDefault();
+    drag = { frame: frame, wasPlaying: !v.paused };
+    v.pause();
+    frame.classList.add('scrubbing');
+    bar.setPointerCapture(e.pointerId);
+    seekTo(frame, e.clientX);
+  });
+  document.addEventListener('pointermove', function (e) { if (drag) seekTo(drag.frame, e.clientX); });
+  function endDrag() {
+    if (!drag) return;
+    drag.frame.classList.remove('scrubbing');
+    if (drag.wasPlaying) drag.frame.querySelector('video').play().catch(function () {});
+    drag = null;
+  }
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
+
+  // Keyboard: arrows jump 5 seconds, Home/End go to the start/end.
+  document.addEventListener('keydown', function (e) {
+    var bar = e.target.closest && e.target.closest('.faq-scrub');
+    if (!bar) return;
+    var v = bar.closest('.faq-frame').querySelector('video');
+    if (!v.duration) return;
+    var t = v.currentTime;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') t += 5;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') t -= 5;
+    else if (e.key === 'Home') t = 0;
+    else if (e.key === 'End') t = v.duration - 0.1;
+    else return;
+    e.preventDefault();
+    v.currentTime = Math.min(v.duration, Math.max(0, t));
+  });
+})();
