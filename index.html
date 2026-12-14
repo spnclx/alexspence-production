@@ -381,7 +381,7 @@ footer{flex-direction:column;gap:24px;text-align:center}
 .faq-frame:hover .faq-scrub-knob,.faq-frame.scrubbing .faq-scrub-knob,.faq-scrub:focus-visible .faq-scrub-knob{transform:scale(1)}
 .faq-time{position:absolute;left:16px;bottom:36px;z-index:3;font-size:12px;letter-spacing:0.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:opacity 0.3s}
 .faq-frame.has-time:hover .faq-time,.faq-frame.has-time.paused .faq-time,.faq-frame.scrubbing .faq-time{opacity:1}
-@media(hover:none){.faq-frame.has-time::after,.faq-frame.has-time .faq-time{opacity:1}.faq-scrub-track{height:4px}.faq-scrub-knob{transform:scale(1)}}
+@media(hover:none){.faq-frame.has-time::after{opacity:1}.faq-frame.has-time:not(.paused):not(.scrubbing) .faq-time{opacity:0}.faq-scrub-track{height:4px}.faq-scrub-knob{transform:scale(1)}}
 </style>
 </head>
 <body>
