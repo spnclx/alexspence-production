@@ -383,6 +383,24 @@ footer{flex-direction:column;gap:24px;text-align:center}
 .faq-time{position:absolute;left:16px;bottom:36px;z-index:3;font-size:12px;letter-spacing:0.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:opacity 0.3s}
 .faq-frame.has-time:hover .faq-time,.faq-frame.has-time.paused .faq-time,.faq-frame.scrubbing .faq-time{opacity:1}
 @media(hover:none){.faq-frame.has-time::after{opacity:1}.faq-frame.has-time:not(.paused):not(.scrubbing) .faq-time{opacity:0}.faq-scrub-track{height:4px}.faq-scrub-knob{transform:scale(1)}}
+/* ---- Pricing sheet viewer ---- */
+.price-link{display:inline-flex;align-items:center;gap:6px;margin:0 1px;padding:0 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:500;line-height:1.6;cursor:pointer;vertical-align:baseline;transition:background .2s,color .2s,border-color .2s}
+.price-link svg{width:13px;height:13px;opacity:.75}
+.price-link:hover,.price-link:focus-visible{background:#fff;color:#0e0e0e;border-color:#fff}
+.price-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pricing-modal{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:rgba(8,8,8,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.pricing-modal.open{opacity:1;visibility:visible;transition:opacity .25s}
+.pricing-bar{display:flex;align-items:center;gap:12px;padding:14px 20px;flex:none}
+.pricing-bar-title{flex:1;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text2)}
+.pricing-dl{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;color:#0e0e0e;font-size:13px;font-weight:500;text-decoration:none}
+.pricing-dl svg{width:14px;height:14px}
+.pricing-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.pricing-dl:hover{background:#ddd}.pricing-close:hover{border-color:#fff}
+.pricing-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px;display:flex;justify-content:center;align-items:flex-start}
+.pricing-scroll img{display:block;width:min(100%,calc((100dvh - 92px)*.7727));height:auto;aspect-ratio:1700/2200;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:translateY(12px) scale(.98);transition:transform .3s}
+.pricing-modal.open .pricing-scroll img{transform:none}
+@media(max-width:768px){.pricing-bar{padding:10px 12px}.pricing-bar-title{display:none}.pricing-close{margin-left:auto}.pricing-scroll{padding:0 8px 16px}.pricing-scroll img{width:100%;border-radius:4px}}
+@media(prefers-reduced-motion:reduce){.pricing-modal,.pricing-scroll img{transition:none}}
 </style>
 </head>
 <body>
@@ -517,7 +535,7 @@ footer{flex-direction:column;gap:24px;text-align:center}
 
 <details class="faq-item" data-clip="cost">
 <summary>What does a project cost?</summary>
-<div class="faq-answer"><div class="faq-inline faq-frame"></div>Most projects start around $2,500. Where yours lands depends on how many shoot days it takes, whether travel is involved, and how much post-production the piece needs. Tell me what you have in mind and I&rsquo;ll give you a real number rather than a range.</div>
+<div class="faq-answer"><div class="faq-inline faq-frame"></div>Most projects start around <button class="price-link" type="button" aria-haspopup="dialog" aria-label="$2,800. View the full pricing sheet">$2,800<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></button>. Where yours lands depends on how many shoot days it takes, whether travel is involved, and how much post-production the piece needs. Tell me what you have in mind and I&rsquo;ll give you a real number rather than a range.</div>
 </details>
 
 <details class="faq-item" data-clip="process">
@@ -791,6 +809,11 @@ document.getElementById('cookieDecline').addEventListener('click',function(){loc
 <button class="hi-bubble-close" type="button" tabindex="-1" aria-label="Dismiss">&times;</button>
 </div>
 <script src="bubble.js" defer></script>
+<div class="pricing-modal" id="pricingModal" role="dialog" aria-modal="true" aria-label="Pricing sheet">
+<div class="pricing-bar"><span class="pricing-bar-title">Pricing &middot; Rates effective January 2027</span><a class="pricing-dl" href="pricing/alex-spence-pricing.pdf" download="Alex-Spence-Production-Pricing.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a><button class="pricing-close" type="button" aria-label="Close pricing sheet">&times;</button></div>
+<div class="pricing-scroll"><img alt="Alex Spence Production pricing sheet. Project packages: Story Short from $2,800, Social Bundle from $3,500, Human Story from $4,500, Human Story Plus from $7,500. Monthly retainers: Content Lite $2,500 a month, Content Pro $4,000 a month. Day rates: production day $1,500, half day $850, photo half day $650, additional editing $95 an hour." width="1700" height="2200" decoding="async"></div>
+</div>
+<script src="pricing.js" defer></script>
 <!-- Cloudflare Web Analytics (cookieless, runs without consent) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce50a8de38814c989a56d1e223cd6e38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
