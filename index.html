@@ -143,7 +143,7 @@ section{padding:90px 48px}
 .shorts-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:16px}
 .shorts-item{position:relative;aspect-ratio:9/16;background:var(--bg2);overflow:hidden;border:1px solid var(--border);transition:border-color 0.4s}
 .shorts-item:hover{border-color:#555}
-.shorts-item iframe,.work-item iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shorts-item iframe,.work-item iframe,.photo-item iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:var(--bg2);cursor:pointer;color:#fff;font:inherit;text-align:left;display:block}
 .yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
 .yt::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.05) 45%,rgba(0,0,0,0.7))}
@@ -195,7 +195,7 @@ section{padding:90px 48px}
 
 .photo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
 #work{padding-bottom:70px}
-#taylor-machine{padding-top:48px;padding-bottom:0}
+#new-tech{padding-top:48px;padding-bottom:0}
 #photos{padding-top:100px}
 #faq{padding-top:0;scroll-margin-top:90px}
 .photo-grid-wide{grid-template-columns:repeat(3,1fr)}
@@ -205,6 +205,10 @@ section{padding:90px 48px}
 .photo-item picture{display:contents}
 .photo-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
 .photo-item:hover img{transform:scale(1.03)}
+.video-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,var(--bg2),var(--bg3))}
+.video-slot-play{width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7)}
+.video-slot-play svg{width:22px;height:22px;margin-left:3px}
+.video-slot-text{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3)}
 .photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;letter-spacing:0.1em;font-family:var(--font-body)}
 .photo-link{display:inline-flex;align-items:center;gap:10px;margin-top:32px;color:var(--text2);text-decoration:none;font-size:13px;letter-spacing:0.08em;font-weight:400;transition:color 0.3s}
 .photo-link:hover{color:#fff}
@@ -465,6 +469,20 @@ footer{flex-direction:column;gap:24px;text-align:center}
 
 <section id="work">
 <div class="section-label reveal">Portfolio</div>
+<h2 class="section-title section-title--credited reveal">The Machinists of Taylor Machine INC</h2>
+<p class="work-credit reveal">Directed, shot and edited by Alex Spence</p>
+<div class="photo-grid photo-grid-wide">
+<!-- Video slot: swap this div for a .yt button (like the New Tech videos) once the YouTube link is ready. -->
+<div class="photo-item video-slot reveal"><span class="video-slot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="video-slot-text">Video coming soon</span></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine1-800.avif 800w, taylormachine1-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine1.webp" alt="Taylor Machine engineer working at a computer workstation" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine2-800.avif 800w, taylormachine2-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine2.webp" alt="Finished precision-machined product at Taylor Machine INC" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine3-800.avif 800w, taylormachine3-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine3.webp" alt="Precision machining of a metal part on the shop floor" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine5-800.avif 800w, taylormachine5-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine5.webp" alt="Two Taylor Machine team members talking on the shop floor" loading="lazy"></picture></div>
+<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine6-800.avif 800w, taylormachine6-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine6.webp" alt="Machinist working at Taylor Machine INC" loading="lazy"></picture></div>
+</div>
+</section>
+
+<section id="new-tech">
 <h2 class="section-title section-title--credited reveal">The Contractors Behind New Tech Machinery</h2>
 <p class="work-credit reveal">Directed, shot and edited by Alex Spence</p>
 <div class="work-grid">
@@ -489,18 +507,6 @@ footer{flex-direction:column;gap:24px;text-align:center}
 <p class="work-disclaimer reveal">Work shown was produced during employment at New Tech Machinery. All rights remain with their respective owners.</p>
 </section>
 
-<section id="taylor-machine">
-<h2 class="section-title section-title--credited reveal">The Machinists of Taylor Machine INC</h2>
-<p class="work-credit reveal">Directed, shot and edited by Alex Spence</p>
-<div class="photo-grid photo-grid-wide">
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine1-800.avif 800w, taylormachine1-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine1.webp" alt="Taylor Machine engineer working at a computer workstation" loading="lazy"></picture></div>
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine2-800.avif 800w, taylormachine2-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine2.webp" alt="Finished precision-machined product at Taylor Machine INC" loading="lazy"></picture></div>
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine3-800.avif 800w, taylormachine3-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine3.webp" alt="Precision machining of a metal part on the shop floor" loading="lazy"></picture></div>
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine4-800.avif 800w, taylormachine4-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine4.webp" alt="CNC machining center running at Taylor Machine INC" loading="lazy"></picture></div>
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine5-800.avif 800w, taylormachine5-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine5.webp" alt="Two Taylor Machine team members talking on the shop floor" loading="lazy"></picture></div>
-<div class="photo-item reveal"><picture><source type="image/avif" srcset="taylormachine6-800.avif 800w, taylormachine6-1600.avif 1600w" sizes="(max-width:768px) calc(100vw - 48px), calc((100vw - 128px) / 3)"><img src="taylormachine6.webp" alt="Machinist working at Taylor Machine INC" loading="lazy"></picture></div>
-</div>
-</section>
 
 <section id="photos">
 <h2 class="section-title section-title--credited reveal">The Crew Behind MotoCrane</h2>
