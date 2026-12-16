@@ -1,7 +1,7 @@
 /* "Got questions?" bubble.
    A small pill with a silent looping clip of Alex appears in the bottom-left corner a few seconds
    after the page opens (after the cookie banner is answered, since that banner uses the same corner).
-   Clicking it scrolls to the FAQ; on desktop the intro then plays in the FAQ panel with sound on.
+   Clicking it scrolls to the FAQ; on desktop the intro then plays (muted) in the FAQ panel.
    It hides while the FAQ is on screen, and the close button hides it for the rest of the visit. */
 (function () {
   var bubble = document.getElementById('hiBubble');
@@ -51,11 +51,9 @@
     hideForVisit();
     var panel = document.getElementById('faqPanel');
     if (wide.matches && panel) {
-      // Close any open question so the panel shows the intro, and turn sound on while this click
-      // still counts as the visitor's own action (browsers only allow sound after one).
+      // Close any open question so the panel shows the intro, then play it from the start.
+      // Sound stays as the visitor left it: they turn it on with the panel's sound button.
       document.querySelectorAll('#faq .faq-item[open]').forEach(function (d) { d.open = false; });
-      var sound = panel.querySelector('.faq-sound');
-      if (!sound.classList.contains('on')) sound.click();
       setTimeout(function () {
         var v = panel.querySelector('video');
         if (v.dataset.clip === 'intro' && v.paused) {
