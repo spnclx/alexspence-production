@@ -2,8 +2,8 @@
 // of the site and a note sits above the contact form. Dates are inclusive and use
 // Denver time. Add a line for each trip; past ranges can be left or deleted.
 var OOO_SCHEDULE = [
-  { start: "2026-12-19", end: "2027-01-04",
-    message: "I'm out for the holidays, Dec 19 – Jan 4. Send me a message anytime and I'll reply when I'm back on Jan 5." }
+  { start: "2026-12-19", end: "2027-01-03",
+    message: "I'm out for the holidays, Dec 19 – Jan 3. Send me a message anytime and I'll reply when I'm back on Jan 4." }
 ];
 
 (function () {
