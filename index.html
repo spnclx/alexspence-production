@@ -383,6 +383,15 @@ footer{flex-direction:column;gap:24px;text-align:center}
 .faq-time{position:absolute;left:16px;bottom:36px;z-index:3;font-size:12px;letter-spacing:0.04em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:opacity 0.3s}
 .faq-frame.has-time:hover .faq-time,.faq-frame.has-time.paused .faq-time,.faq-frame.scrubbing .faq-time{opacity:1}
 @media(hover:none){.faq-frame.has-time::after{opacity:1}.faq-frame.has-time:not(.paused):not(.scrubbing) .faq-time{opacity:0}.faq-scrub-track{height:4px}.faq-scrub-knob{transform:scale(1)}}
+/* ---- Out-of-office notice (ooo.js) ---- */
+.ooo-bar{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 56px;background:rgba(18,18,18,0.92);border-bottom:1px solid rgba(255,255,255,0.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;line-height:1.5;color:var(--text);text-align:center}
+.ooo-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:transparent;color:var(--text2);font-size:18px;line-height:1;cursor:pointer;transition:all 0.3s}
+.ooo-close:hover{color:#fff;border-color:#fff}
+body.has-ooo nav{top:var(--ooo-h,0px)}
+body.has-ooo .hero{padding-top:calc(160px + var(--ooo-h,0px))}
+.ooo-note{font-size:13px;line-height:1.6;color:var(--text);padding:14px 18px;border:1px solid rgba(255,255,255,0.14);border-radius:12px;background:rgba(255,255,255,0.04)}
+@media(max-width:768px){.ooo-bar{font-size:12px;padding:9px 52px 9px 20px;text-align:left;justify-content:flex-start}.ooo-close{right:12px}body.has-ooo .hero{padding-top:calc(110px + var(--ooo-h,0px))}}
+
 /* ---- Pricing sheet viewer ---- */
 .price-link{display:inline-flex;align-items:center;gap:6px;margin:0 1px;padding:0 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:500;line-height:1.6;cursor:pointer;vertical-align:baseline;transition:background .2s,color .2s,border-color .2s}
 .price-link svg{width:13px;height:13px;opacity:.75}
@@ -815,6 +824,7 @@ document.getElementById('cookieDecline').addEventListener('click',function(){loc
 <div class="pricing-scroll"><img alt="Alex Spence Production pricing sheet. Project packages: Story Short from $2,800, Social Bundle from $3,500, Human Story from $4,500, Human Story Plus from $7,500. Monthly retainers: Content Lite $2,500 a month, Content Pro $4,000 a month. Day rates: production day $1,500, half day $850, photo half day $650, additional editing $95 an hour." width="1700" height="2200" decoding="async"></div>
 </div>
 <script src="pricing.js" defer></script>
+<script src="ooo.js" defer></script>
 <!-- Cloudflare Web Analytics (cookieless, runs without consent) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce50a8de38814c989a56d1e223cd6e38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
